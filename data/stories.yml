@@ -1,0 +1,66 @@
+version: "3.1"
+
+stories:
+
+# SAPA
+- story: sapa
+  steps:
+  - intent: sapa
+  - action: utter_sapa
+
+
+# AKTIVITAS FLOW
+- story: lihat aktivitas
+  steps:
+  - intent: lihat_aktivitas
+  - action: action_get_aktivitas
+
+
+- story: pilih aktivitas
+  steps:
+  - intent: pilih_aktivitas
+  - action: action_get_detail
+
+
+- story: lihat jadwal
+  steps:
+  - intent: tanya_jadwal
+  - action: action_get_jadwal
+
+
+- story: detail aktivitas
+  steps:
+  - intent: tanya_detail
+  - action: action_get_detail
+
+
+# KONSULTASI
+- story: konsultasi awal
+  steps:
+  - intent: lihat_konsultasi
+  - action: utter_tanya_topik
+
+- story: pilih topik
+  steps:
+  - intent: pilih_topik
+  - action: action_set_topik
+  - action: action_get_konsultasi
+
+
+# SUPPORT
+- story: bantuan
+  steps:
+  - intent: minta_bantuan
+  - action: action_get_bantuan
+
+- story: fitur
+  steps:
+  - intent: tanya_fitur
+  - action: action_get_fitur
+
+
+# FALLBACK ROUTER
+- story: fallback
+  steps:
+  - intent: nlu_fallback
+  - action: action_fallback_logger

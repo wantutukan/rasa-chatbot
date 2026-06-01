@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Chatbot</title>
+
+    <link rel="stylesheet" href="/styleAdmin.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <div class="logo-area">
+        <h2>emascpediaBot</h2>
+        <span>Admin Panel</span>
+    </div>
+
+    <ul class="menu">
+        <ul class="menu">
+
+            <li onclick="loadDashboard(); setActiveMenu(this)">
+                📊 Dashboard
+            </li>
+
+            <li onclick="loadFAQ(); setActiveMenu(this)">
+                ❓ FAQ
+            </li>
+
+            <li onclick="loadGlosarium(); setActiveMenu(this)">
+                📖 Glosarium
+            </li>
+
+            <li onclick="loadFallback(); setActiveMenu(this)">
+                ⚠️ Pertanyaan Gagal
+            </li>
+
+            <li onclick="loadChatLogs(); setActiveMenu(this)">
+                💬 Chat Logs
+            </li>
+
+            <li onclick="loadSilabus(); setActiveMenu(this)">
+                📚 Silabus
+            </li>
+
+            <li onclick="loadAktivitas(); setActiveMenu(this)">
+                📌 Aktivitas
+            </li>
+
+            <li onclick="loadKonsultasi(); setActiveMenu(this)">
+                📝 Konsultasi
+            </li>
+
+        </ul>
+    </ul>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+    <div class="topbar">
+
+    <div class="title-area">
+
+        <img src="/botAdmin.png" class="bot-image">
+
+        <div>
+            <h1>Dashboard Chatbot</h1>
+            <p>Monitoring performa NLP chatbot</p>
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- CARDS (TETAP) -->
+    <section class="cards">
+        <div class="card"><h3>Total Chat</h3><p>{{ total_chat }}</p></div>
+        <div class="card"><h3>Total Fallback</h3><p>{{ total_fallback }}</p></div>
+        <div class="card"><h3>Total FAQ</h3><p>{{ total_faq }}</p></div>
+        <div class="card"><h3>Confidence</h3><p>{{ confidence }}%</p></div>
+    </section>
+
+    <!-- CHART (TIDAK DIHAPUS) -->
+    <section class="chart-container">
+        <h3>Statistik Chat</h3>
+        <canvas id="chatChart"></canvas>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="table-container">
+
+        <div class="table-header">
+            <h2 id="table-title">Pertanyaan Tidak Dikenali</h2>
+            <input 
+                id="searchInput" 
+                class="search-box"
+                placeholder="🔍 Cari data..."
+            >
+        </div>
+
+        <div id="table-content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Pertanyaan</th>
+                        <th>Jumlah</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for question in fallback_questions %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ question[0] }}</td>
+                        <td>{{ question[1] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- MODAL CONTAINER (WAJIB ADA) -->
+<div id="modal"></div>
+
+<!-- CHART -->
+<<script>
+const ctx = document.getElementById("chatChart");
+
+new Chart(ctx, {
+    type: "line",
+    data: {
+        labels: ["Sen","Sel","Rab","Kam","Jum","Sab","Min"],
+        datasets: [{
+            label: "Jumlah Chat",
+            data: [12,19,8,15,22,30,18],
+            borderWidth: 3,
+            tension: 0.4,
+            fill: true
+        }]
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            // HILANGKAN TULISAN CHAT DI ATAS
+            legend: {
+                display: false
+            }
+
+        },
+
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+
+    }
+});
+</script>
+
+<!-- ADMIN JS -->
+<script src="/admin.js"></script>
+
+</body>
+</html>

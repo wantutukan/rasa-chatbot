@@ -1,0 +1,62 @@
+version: "3.1"
+
+rules:
+
+# =========================
+# BASIC INTENTS
+# =========================
+
+- rule: goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- rule: bot challenge
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot
+
+
+# =========================
+# STATIC RESPONSES
+# =========================
+
+- rule: fitur
+  steps:
+  - intent: tanya_fitur
+  - action: action_get_fitur
+
+- rule: bantuan
+  steps:
+  - intent: minta_bantuan
+  - action: action_get_bantuan
+
+- rule: aktivitas
+  steps:
+  - intent: lihat_aktivitas
+  - action: action_get_aktivitas
+
+- rule: cari kegiatan
+  steps:
+  - intent: cari_kegiatan
+  - action: action_get_aktivitas
+
+
+# =========================
+# DETAIL
+# =========================
+
+- rule: detail
+  steps:
+  - intent: tanya_detail
+  - action: action_get_detail
+
+
+# =========================
+# FALLBACK → MULTI-INTENT ROUTER
+# =========================
+
+- rule: fallback
+  steps:
+  - intent: nlu_fallback
+  - action: action_fallback_logger

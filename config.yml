@@ -1,0 +1,60 @@
+recipe: default.v1
+
+assistant_id: chatbot-elearning-v1
+
+language: id
+
+pipeline:
+
+  - name: WhitespaceTokenizer
+
+  - name: RegexFeaturizer
+
+  - name: LexicalSyntacticFeaturizer
+
+  - name: CountVectorsFeaturizer
+
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 2
+    max_ngram: 5
+
+  - name: DIETClassifier
+    epochs: 150
+    constrain_similarities: true
+
+  - name: EntitySynonymMapper
+
+  - name: ResponseSelector
+    epochs: 100
+
+  # =========================
+  # FALLBACK NLP
+  # =========================
+  - name: FallbackClassifier
+    threshold: 0.85
+    ambiguity_threshold: 0.1
+
+policies:
+
+  # =========================
+  # RULE POLICY
+  # =========================
+  - name: RulePolicy
+
+    # fallback core
+    core_fallback_threshold: 0.7
+
+    # arahkan ke custom action
+    core_fallback_action_name: "action_fallback_logger"
+
+  - name: MemoizationPolicy
+
+  - name: TEDPolicy
+    max_history: 5
+    epochs: 150
+    constrain_similarities: true
+
+  - name: UnexpecTEDIntentPolicy
+    max_history: 5
+    epochs: 100

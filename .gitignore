@@ -1,0 +1,22 @@
+# Virtual Environment
+.venv/
+Lib/
+Include/
+Scripts/
+share/
+pyvenv.cfg
+
+# Rasa
+.rasa/
+models/
+
+# Results
+results/
+
+# IDE
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc

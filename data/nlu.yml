@@ -1,0 +1,264 @@
+version: "3.1"
+
+nlu:
+
+# =========================
+# SAPA
+# =========================
+- intent: sapa
+  examples: |
+    - halo
+    - hai
+    - hi
+    - halo bot
+    - hai chatbot
+    - selamat pagi
+    - selamat siang
+    - selamat sore
+    - selamat malam
+    - halo apakah kamu aktif?
+    - hai apakah bot siap?
+    - halo bisa bantu?
+    - hi ada yang bisa dibantu?
+    - halo tersedia?
+    - hai apakah sistem aktif?
+    - halo?
+    - hai?
+    - hi?
+
+# =========================
+# GOODBYE
+# =========================
+- intent: goodbye
+  examples: |
+    - bye
+    - sampai jumpa
+    - dadah
+    - terima kasih
+    - makasih
+    - makasih ya
+    - terima kasih banyak
+    - terima kasih atas bantuannya
+    - sudah cukup
+    - selesai
+    - cukup itu saja
+    - makasih banyak ya?
+    - sudah selesai?
+    - cukup sampai di sini?
+
+# =========================
+# BOT CHALLENGE
+# =========================
+- intent: bot_challenge
+  examples: |
+    - kamu siapa
+    - kamu bot ya
+    - siapa kamu
+    - apakah kamu bot?
+    - kamu chatbot?
+    - kamu sistem otomatis?
+    - apakah kamu manusia?
+    - kamu program ya?
+    - siapa nama kamu?
+
+# =========================
+# LIHAT AKTIVITAS
+# =========================
+- intent: lihat_aktivitas
+  examples: |
+    - ada kegiatan apa
+    - tampilkan aktivitas
+    - ada apa saja
+    - jadwal kegiatan
+    - lihat aktivitas
+    - tampilkan kegiatan
+    - aktivitas hari ini
+    - daftar aktivitas
+    - cek aktivitas
+    - kegiatan hari ini apa?
+    - aktivitas apa saja?
+    - apakah ada aktivitas?
+    - bisa lihat aktivitas?
+    - aktivitas terbaru apa?
+    - kegiatan yang tersedia apa?
+    - lihat jadwal
+    - jadwal hari ini
+    - jadwal kegiatan apa saja?
+
+# =========================
+# LIHAT KONSULTASI
+# =========================
+- intent: lihat_konsultasi
+  examples: |
+    - saya ingin konsultasi
+    - layanan konsultasi
+    - ada konsultasi apa saja
+    - konsultasi tersedia
+    - lihat konsultasi
+    - tampilkan konsultasi
+    - jenis konsultasi apa saja?
+    - apakah ada layanan konsultasi?
+    - bisa konsultasi apa saja?
+    - daftar konsultasi
+    - cek konsultasi
+    - layanan konsultasi apa saja?
+    - saya mau konsultasi
+    - ingin konsultasi
+    - konsultasi apa saja?
+
+# =========================
+# PILIH TOPIK
+# =========================
+- intent: pilih_topik
+  examples: |
+    - kesehatan
+    - karir
+    - saya pilih kesehatan
+    - saya pilih karir
+    - pilih kesehatan
+    - pilih karir
+    - tentang kesehatan
+    - tentang karir
+    - topik kesehatan
+    - topik karir
+    - saya ingin konsultasi kesehatan
+    - saya ingin konsultasi karir
+    - fokus kesehatan
+    - fokus karir
+
+# =========================
+# CARI KEGIATAN
+# =========================
+- intent: cari_kegiatan
+  examples: |
+    - cari kegiatan
+    - cari kegiatan kesehatan
+    - cari kegiatan karir
+    - kegiatan kesehatan
+    - kegiatan karir
+    - tampilkan kegiatan kesehatan
+    - cari pelatihan
+    - cari aktivitas
+    - ada kegiatan kesehatan?
+    - ada kegiatan karir?
+    - kegiatan apa yang tersedia?
+    - bisa cari kegiatan?
+    - tampilkan kegiatan tertentu
+
+# =========================
+# MINTA BANTUAN
+# =========================
+- intent: minta_bantuan
+  examples: |
+    - saya gagal login
+    - login saya gagal
+    - password login salah
+    - akun tidak bisa login
+    - tidak dapat masuk akun e-learning
+    - upload tugas gagal
+    - file tugas tidak bisa diupload
+    - gagal upload tugas
+    - kenapa tugas tidak bisa dikirim
+    - saya butuh bantuan login e-learning
+    - tolong bantu upload tugas
+    - sistem login error
+
+# =========================
+# TANYA FITUR
+# =========================
+- intent: tanya_fitur
+  examples: |
+    - apa itu forum
+    - apa itu quiz
+    - fungsi chat
+    - jelaskan forum
+    - jelaskan quiz
+    - fitur chat
+    - fungsi forum
+    - fungsi quiz
+    - forum itu apa?
+    - quiz itu apa?
+    - chat digunakan untuk apa?
+    - fitur apa saja tersedia?
+    - jelaskan fitur sistem
+    - apa fungsi forum diskusi?
+
+- intent: pilih_aktivitas
+  examples: |
+    - 1
+    - 2
+    - saya pilih 1
+    - pilih aktivitas 1
+    - aktivitas 2
+    
+# =========================
+# TANYA JADWAL
+# =========================
+- intent: tanya_jadwal
+  examples: |
+    - kapan jadwalnya
+    - jadwal konsultasi
+    - kapan mulai
+    - jadwal konsultasi kesehatan
+    - jadwal konsultasi karir
+    - kapan jadwal konsultasi
+    - kapan kegiatan dimulai?
+    - jadwalnya kapan?
+
+# =========================
+# TANYA SILABUS
+# =========================
+- intent: tanya_silabus
+  examples: |
+    - materi apa saja
+    - isi kursus
+    - silabus
+    - topik pembelajaran
+    - kurikulum
+    - lihat silabus
+    - tampilkan silabus
+    - silabus pelatihan
+    - apa isi silabus?
+    - silabus apa saja?
+    - isi kursus apa saja?
+
+# =========================
+# TANYA DETAIL
+# =========================
+- intent: tanya_detail
+  examples: |
+    - detail kegiatan
+    - informasi kegiatan
+    - jelaskan detail
+    - tampilkan detail
+    - detail aktivitas
+    - bisa lihat detail?
+    - detail kegiatan apa?
+    - jelaskan lebih detail
+    - tampilkan detail kegiatan
+    - detail lengkap kegiatan
+
+# =========================
+# TANYA LANJUTAN
+# =========================
+- intent: tanya_lanjutan
+  examples: |
+    - lanjut
+    - lanjutkan
+    - ada lagi?
+    - informasi selanjutnya
+    - detail berikutnya
+    - lanjutkan informasi
+
+- intent: nlu_fallback
+  examples: |
+    - asdasdasd
+    - zzzzz
+    - aku mau terbang
+    - cara masuk minecraft
+    - kenapa ayam bisa terbang
+    - kamu suka nasi?
+    - siapa presiden mars
+    - sdkjskdjskdj
+    - blablablabla
+    - saya mau ke bulan

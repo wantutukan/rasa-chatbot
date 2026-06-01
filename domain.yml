@@ -1,0 +1,74 @@
+version: "3.1"
+
+intents:
+  - sapa
+  - goodbye
+  - bot_challenge
+  - nlu_fallback
+
+  # CORE FLOW
+  - lihat_aktivitas
+  - pilih_aktivitas
+  - tanya_detail
+  - tanya_jadwal
+  - tanya_silabus
+
+  # SUPPORT
+  - minta_bantuan
+  - tanya_fitur
+
+  # OPTIONAL FLOW
+  - lihat_konsultasi
+  - pilih_topik
+  - cari_kegiatan
+  - tanya_lanjutan
+
+entities:
+  - topik
+
+slots:
+  topik:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_text
+
+  aktivitas_id:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_text
+
+responses:
+
+  utter_sapa:
+    - text: "Halo 👋 Saya chatbot layanan."
+
+  utter_goodbye:
+    - text: "Terima kasih 👋"
+
+  utter_iamabot:
+    - text: "Saya chatbot layanan 🤖"
+
+  utter_tanya_topik:
+    - text: "Kamu ingin konsultasi apa? (kesehatan / karir)"
+
+  utter_tidak_paham:
+    - text: "Maaf, saya belum paham 😊"
+
+actions:
+  - action_get_aktivitas
+  - action_get_detail
+  - action_get_jadwal
+  - action_get_silabus
+  - action_get_bantuan
+  - action_get_fitur
+  - action_set_topik
+  - action_get_konsultasi
+  - action_multi_intent_router
+  - action_lanjutan
+  - action_fallback_logger
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
